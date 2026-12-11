@@ -5,6 +5,7 @@
   --mono:ui-monospace,Consolas,monospace;
 }
 * {box-sizing:border-box}
+[hidden] {display:none !important}
 html {scroll-padding-top:1rem}
 body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 "Segoe UI",Arial,sans-serif}
 .wrap {width:min(1180px,calc(100% - 8vw));margin-inline:auto}
@@ -62,6 +63,8 @@ nav a:hover,.textlink:hover,.source:hover {color:var(--accent)}
 .story .bio p+p {margin-top:.95rem}
 .passport {background:var(--ink);color:var(--paper);padding:1rem 1.2rem;border-radius:6px;flex-wrap:wrap}
 .passport output {color:#f9d9a7}
+.passport .small {color:#fff;border-color:#92a49a}
+.passport .small:hover {color:var(--ink)}
 .passport a {color:white;margin-right:.9rem}
 .station {display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.3rem,4vw,4rem);border-bottom:1px solid var(--line);padding:2.5rem 0}
 .station h3 {margin:.55rem 0 .75rem}
