@@ -12,13 +12,13 @@ try {
 
 function updateProgress() {
   byId("progress").textContent = stamps.size === 3
-    ? "3 of 3 completed � Semester complete!"
+    ? "3 of 3 completed · Semester complete!"
     : stamps.size + " of 3 completed";
   byId("restart").hidden = stamps.size === 0;
   for (const id of labIds) {
     const link = document.querySelector('.passport a[href="#lab-' + id + '"]');
     const label = {logic:"Circuit", code:"Code", robot:"Robot"}[id];
-    link.textContent = label + (stamps.has(id) ? " �" : "");
+    link.textContent = label + (stamps.has(id) ? " ✓" : "");
   }
   try { localStorage.setItem(storageKey, JSON.stringify([...stamps])); } catch { /* Optional storage. */ }
 }
@@ -48,7 +48,7 @@ function renderGate() {
   const output = gate === "AND" ? a && b : gate === "OR" ? a || b : !a;
   byId("b").disabled = gate === "NOT";
   byId("b-label").hidden = gate === "NOT";
-  byId("led").innerHTML = '<span class="signal' + (output ? " on" : "") + '"></span>LED ' + (output ? "ON � 1" : "OFF � 0");
+  byId("led").innerHTML = '<span class="signal' + (output ? " on" : "") + '"></span>LED ' + (output ? "ON · 1" : "OFF · 0");
   byId("logic-feedback").textContent = "";
 }
 for (const id of ["gate", "a", "b"]) byId(id).addEventListener("change", renderGate);
@@ -71,12 +71,12 @@ function drawGrid() {
     const square = document.createElement("span");
     const here = cell === position;
     square.classList.toggle("current", here);
-    square.textContent = here ? "?" : blocked.has(cell) ? "x" : cell === 2 ? "?" : "";
+    square.textContent = here ? "●" : blocked.has(cell) ? "×" : cell === 2 ? "◇" : "";
     grid.append(square);
   }
   grid.setAttribute("aria-label", "Cursor at row " + (Math.floor(position / 3) + 1)
     + ", column " + (position % 3 + 1) + ". Goal at row 1 column 3. Top and bottom centre blocked.");
-  byId("sequence").textContent = moves.length ? moves.join("  ") : "No steps yet.";
+  byId("sequence").textContent = moves.length ? moves.join(" → ") : "No steps yet.";
   byId("undo").disabled = byId("clear").disabled = moves.length === 0;
   byId("up").disabled = byId("right").disabled = moves.length >= 4;
 }
@@ -147,7 +147,7 @@ byId("run-robot").onclick = () => {
     } else if (index === samples.length - 1) {
       complete("robot", "Robotics stamp earned. All six readings were classified correctly.");
     } else {
-      byId("robot-feedback").textContent = "Sample " + (index + 1) + " � " + reading + " � " + (tape ? "tape" : "floor");
+      byId("robot-feedback").textContent = "Sample " + (index + 1) + " · " + reading + " · " + (tape ? "tape" : "floor");
       index++;
       timer = setTimeout(advance, delay);
       return;

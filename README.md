@@ -1,6 +1,6 @@
-# Ramal ?lizad?
+# Ramal Əlizadə
 
-An English-language student portfolio for SITE 1101, Principles of Information Systems, at ADA University. Ramal studies mathematics and took part in all three Team 56 projects. The videos document the team's work; the website activities are original browser demonstrations of related ideas.
+An English-language student portfolio for SITE 1101, Principles of Information Systems, at ADA University. Ramal studies mathematics and took part in all three Team 56 projects. The videos document the team’s work; the website activities are original browser demonstrations of related ideas.
 
 ## Run locally
 
@@ -8,10 +8,10 @@ Open `index.html` in a browser, or run `python -m http.server 8000` from this di
 
 ## Contents
 
-- `index.html` - introduction and project index
-- `about.html` - background and interactive project challenges
-- `projects.html` - descriptions, illustrations and team video links
-- `css/`, `js/`, `assets/` - shared styles, challenge logic, portrait and illustrations
+- `index.html` — introduction and project index
+- `about.html` — background and interactive project challenges
+- `projects.html` — descriptions, illustrations and team video links
+- `css/`, `js/`, `assets/` — shared styles, challenge logic, portrait and illustrations
 
 ## Publishing
 
