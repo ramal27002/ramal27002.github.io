@@ -16,3 +16,14 @@ Open `index.html` in a browser, or run `python -m http.server 8000` from this di
 ## Publishing
 
 Use the root of the main branch as the source for GitHub Pages. The intended repository is `ramal27002/ramal27002.github.io`. Git history records development milestones. Keep the course chat transcript separate from public website files.
+
+## Explore the portfolio
+
+- [Live portfolio](https://ramal27002.github.io/) and [GitHub profile](https://github.com/ramal27002)
+- [Math sketchbook](https://ramal27002.github.io/#math-studio) draws modular multiplication using 60 numbered points. Move the multiplier or choose a preset to update the drawing and worked example.
+- [About and challenges](https://ramal27002.github.io/about.html#semester) contains three playable stations. Completing one opens its project note. Stamps are saved in the visitor’s browser and can be reset.
+- [Team 56 projects](https://ramal27002.github.io/projects.html) includes links to the three original videos. Project 1 and 3 use stills from the team’s videos and local fallback diagrams. The coding activity uses an original diagram.
+
+`js/sketchbook.js` draws the circle, `js/labs.js` runs the challenges, and `js/media.js` handles video-image fallbacks. All content is static HTML, CSS and JavaScript.
+
+The [EV3 steering experiment](https://ramal27002.github.io/projects.html#turn-lab) lets visitors vary wheel speeds in a four-second differential-drive model. `js/steering.js` computes curvature, heading and distance using an illustrative 10 cm axle width.

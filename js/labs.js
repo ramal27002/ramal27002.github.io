@@ -17,6 +17,7 @@ function updateProgress() {
   byId("restart").hidden = stamps.size === 0;
   for (const id of labIds) {
     const link = document.querySelector('.passport a[href="#lab-' + id + '"]');
+    byId("note-" + id).hidden = !stamps.has(id);
     const label = {logic:"Circuit", code:"Code", robot:"Robot"}[id];
     link.textContent = label + (stamps.has(id) ? " ✓" : "");
   }
