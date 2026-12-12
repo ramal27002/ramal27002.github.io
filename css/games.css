@@ -1,0 +1,24 @@
+.game {
+  display:grid; grid-template-columns:.86fr 1.14fr; gap:clamp(1.4rem,5vw,5rem);
+  padding:clamp(2rem,5vw,4rem) 0; border-top:1px solid var(--line);
+}
+.game-intro h2 {margin:.45rem 0 1rem}
+.game-intro p:not(.kicker) {max-width:40ch;color:var(--soft)}
+.game-board {min-width:0;background:#182243;color:#f7f8ff;border-radius:14px;padding:clamp(1rem,2.4vw,2rem)}
+.score,.game-actions,.keys {display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
+.score {justify-content:space-between;border-bottom:1px solid #526488;padding-bottom:.7rem;color:#d1dcf8;font:600 .95rem var(--mono)}
+.lamps {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem;margin:1.5rem 0}
+.lamps output {display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.lamp {display:grid;place-items:center;border:1px solid #7f8fae;background:#263250;color:#e4e9fa;border-radius:8px;padding:.6rem;font:600 1.2rem var(--mono)}
+.lamp.on {background:#a0f1dd;color:#142f37;box-shadow:0 0 12px #76dfc92f}
+.keys button,.game-actions button {cursor:pointer;color:white;background:#2a3860;border:1px solid #91a4cb;border-radius:6px;padding:.5rem .9rem;font:600 .98rem/1.4 system-ui}
+.keys button {background:#c9bcff;color:#191d40;border-color:#c9bcff}
+.keys button small {display:block;font-size:.8rem}
+.game-actions button[data-next] {background:#9be5d3;color:#142c37}
+.game-board button:disabled {opacity:.4;cursor:default}
+.outcome {min-height:2.8em;margin:1rem 0 .5rem;color:#c4f3e6}
+.dial-layout {display:flex;align-items:center;gap:clamp(.8rem,2.6vw,2rem);margin:.8rem 0}
+.dial-layout svg {width:min(57%,224px);height:auto}
+.dial-layout p strong {color:#c8bcff;font:700 1.25rem var(--mono)}
+.trail {font:500 .88rem/1.5 var(--mono);color:#d0dcf6;margin-top:.6rem}
+@media(max-width:740px){.game{grid-template-columns:1fr}.game-actions button,.keys button{padding:.5rem .65rem}.lamps output{gap:.3rem}.lamp{padding:.4rem}}

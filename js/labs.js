@@ -46,7 +46,8 @@ function renderGate() {
   const gate = byId("gate").value;
   const a = byId("a").checked;
   const b = byId("b").checked;
-  const output = gate === "AND" ? a && b : gate === "OR" ? a || b : !a;
+  const outputs = { AND: a && b, OR: a || b, XOR: a !== b, NOT: !a };
+  const output = outputs[gate];
   byId("b").disabled = gate === "NOT";
   byId("b-label").hidden = gate === "NOT";
   byId("led").innerHTML = '<span class="signal' + (output ? " on" : "") + '"></span>LED ' + (output ? "ON · 1" : "OFF · 0");
@@ -56,8 +57,10 @@ for (const id of ["gate", "a", "b"]) byId(id).addEventListener("change", renderG
 byId("check-gate").addEventListener("click", () => {
   if (byId("gate").value === "AND" && byId("a").checked && byId("b").checked) {
     complete("logic", "Circuit stamp earned. Both inputs are 1, so AND outputs 1.");
+  } else if (byId("gate").value === "XOR" && byId("a").checked !== byId("b").checked) {
+    complete("logic", "Circuit stamp earned. The inputs differ, so XOR outputs 1.");
   } else {
-    byId("logic-feedback").textContent = "Choose AND and find the pair of inputs that turns the LED on.";
+    byId("logic-feedback").textContent = "For AND, turn on both inputs. For XOR, turn on exactly one.";
   }
 });
 renderGate();

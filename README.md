@@ -27,3 +27,5 @@ Use the root of the main branch as the source for GitHub Pages. The intended rep
 `js/sketchbook.js` draws the circle, `js/labs.js` runs the challenges, and `js/media.js` handles video-image fallbacks. All content is static HTML, CSS and JavaScript.
 
 The [EV3 steering experiment](https://ramal27002.github.io/projects.html#turn-lab) lets visitors vary wheel speeds in a four-second differential-drive model. `js/steering.js` computes curvature, heading and distance using an illustrative 10 cm axle width.
+
+The [puzzle lab](https://ramal27002.github.io/games.html) adds XOR Switchboard and Orbit Relay. Each has four solvable levels, a move budget, undo, restart and replay. The circuit station includes an XOR truth table and an alternative way to earn its original stamp.

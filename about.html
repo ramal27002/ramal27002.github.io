@@ -8,12 +8,13 @@
   <title>About · Ramal Əlizadə</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css?v=studio2">
-  <script defer src="js/labs.js?v=studio2"></script>
+  <script defer src="js/labs.js?v=xor3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast wrap"><a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="36" height="36">Ramal Əlizadə</a>
 <nav aria-label="Main navigation"><a href="index.html">Home</a><a aria-current="page" href="about.html">About</a><a href="projects.html">Projects</a>
+<a href="games.html">Games</a>
 </nav>
 </header>
 <main class="wrap" id="main">
@@ -45,9 +46,10 @@
 <article class="station" id="lab-logic">
 <div>
 <p class="kicker">Challenge 01 / Logic gates</p>
-<h3>Light the LED</h3><p>Set both switches so that an AND gate lights the LED. Check your circuit to collect the first stamp. Then try OR and NOT to see how their rules differ.</p></div>
-<div class="console"><label>Gate <select id="gate"><option>AND</option><option>OR</option><option>NOT</option></select></label>
+<h3>Light the LED</h3><p>Set both switches so that an AND gate lights the LED. Check your circuit to collect the first stamp. Or earn the stamp with XOR by turning on exactly one switch. Turn on both and compare OR with XOR.</p></div>
+<div class="console"><label>Gate <select id="gate"><option>AND</option><option>OR</option><option>XOR</option><option>NOT</option></select></label>
 <div class="controls"><label><input id="a" type="checkbox"> Input A</label><label id="b-label"><input id="b" type="checkbox"> Input B</label></div><output class="readout" id="led" aria-live="polite"></output><button class="small" id="check-gate">Check circuit</button>
+<details><summary>XOR truth table</summary><table><caption>Output is 1 when the inputs differ</caption><thead><tr><th>A</th><th>B</th><th>A XOR B</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></tbody></table></details>
 <p class="feedback" id="logic-feedback" role="status"></p>
 <aside class="unlocked-note" id="note-logic" hidden><strong>From our breadboard</strong><p>One input is enough for OR. Change the selector above and leave only A on to see why our team’s OR gate behaves differently.</p></aside></div>
 </article>
