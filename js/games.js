@@ -37,6 +37,7 @@ function drawDial(svg, current, target) {
 }
 
 function mountGame(section, levels, move, paint) {
+  if (!section) return;
   const find = selector => section.querySelector(selector);
   const controls = [...section.querySelectorAll("[data-play]")];
   let index = 0;
