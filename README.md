@@ -8,8 +8,8 @@ Open `index.html` in a browser, or run `python -m http.server 8000` from this di
 
 ## Contents
 
-- `index.html` — introduction and project index
-- `about.html` — background and interactive project challenges
+- `index.html` — short introduction and portrait
+- `about.html` — background, course contributions, interactive project challenges and math sketchbook
 - `projects.html` — descriptions, illustrations and team video links
 - `css/`, `js/`, `assets/` — shared styles, challenge logic, portrait and illustrations
 
@@ -20,7 +20,7 @@ Use the root of the main branch as the source for GitHub Pages. The intended rep
 ## Explore the portfolio
 
 - [Live portfolio](https://ramal27002.github.io/) and [GitHub profile](https://github.com/ramal27002)
-- [Math sketchbook](https://ramal27002.github.io/#math-studio) draws modular multiplication using 60 numbered points. Move the multiplier or choose a preset to update the drawing and worked example.
+- [Math sketchbook](https://ramal27002.github.io/about.html#math-studio) draws modular multiplication using 60 numbered points. Move the multiplier or choose a preset to update the drawing and worked example.
 - [About and challenges](https://ramal27002.github.io/about.html#semester) contains three playable stations. Completing one opens its project note. Stamps are saved in the visitor’s browser and can be reset.
 - [Team 56 projects](https://ramal27002.github.io/projects.html) includes links to the three original videos. Project 1 and 3 use stills from the team’s videos and local fallback diagrams. The coding activity uses an original diagram.
 
