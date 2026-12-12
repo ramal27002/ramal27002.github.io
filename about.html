@@ -22,18 +22,37 @@
 <div>
 <p class="kicker">About me</p>
 <h1>ADA first.<br><em>Maths, too.</em></h1><a class="textlink" href="#semester">Play through my semester</a></div>
-<div class="bio"><p>I’ve liked mathematics since I was a kid, but the first thing I decided about university was where I wanted to go. I wanted to study at ADA. When I looked at the degrees, mathematics felt familiar enough to choose and big enough to spend five years exploring.</p>
-<p>I’m now in year two of the Bachelor of Science in Mathematics program. This portfolio follows one course in particular, Principles of Information Systems. I took it with a question that still interests me: what happens to a neat rule once you give it a switch, a sensor or a pair of wheels?</p></div>
+<div class="bio">
+<p>Maths has interested me since childhood. When I was choosing a university, the part I felt sure about was ADA. I chose mathematics because it was already a subject I wanted to spend more time with.</p>
+<p>This is my second year at ADA University. I spent my first year in the Foundation program. I’m now in year one of the four-year Bachelor of Science in Mathematics.</p>
+<p>After my bachelor’s, I plan to do a master’s degree. Artificial intelligence is the field I’m most likely to move into. For now, outside class, I spend most of my free time learning something new or meeting up with friends.</p>
+</div>
 </section>
 <section class="notes" aria-label="Notes from my coursework">
   <article>
 <p class="kicker">From the robotics lab</p>
-<h2>A corner on black tape</h2><p>In our EV3 setup, motors B and C drove the wheels. The gyro used port 2 and the colour sensor used port 3. One detail I kept coming back to was the turn. A program can say “turn left”, but if the robot turns too far, its sensor has to find the line all over again.</p><p>That’s why I wanted to try smaller corrections and start the run with the centre button. On paper, the square has four perfect corners. On the floor, every one of them is a test.</p><a class="textlink" href="projects.html#robot">See our robot on the track</a>
+<h2>A corner on black tape</h2><p>I wrote and tested some of the code for our team’s robot. Motors B and C drove the wheels. The gyro used port 2 and the colour sensor used port 3. One detail I kept coming back to was the turn. A program can say “turn left”, but if the robot turns too far, its sensor has to find the line all over again.</p><p>That’s why I wanted to try smaller corrections and start the run with the centre button. On paper, the square has four perfect corners. On the floor, every one of them is a test.</p><a class="textlink" href="projects.html#robot">See our robot on the track</a>
 </article>
   <article>
 <p class="kicker">Beyond the lab</p>
 <h2>A different kind of problem</h2><p>In a group presentation on inequality and human security, my part was to play a businessman and introduce the discussion after the roleplay. Looking at the same situation from a worker’s, a patient’s and a business owner’s perspectives gave us very different stories to tell.</p><p>I included that experience here because it shows another side of my university work. Explaining an idea to people is its own challenge, even when every detail makes sense in your notes.</p>
 </article>
+</section>
+<section class="notes" aria-labelledby="xor-puzzle">
+  <article><p class="kicker">A maths puzzle with an AI connection</p>
+    <h2 id="xor-puzzle">Can one line sort four dots?</h2>
+    <p>Imagine the four corners of a square. Two opposite corners are purple. The other two are green. Can you draw one straight line that puts the purple pair on one side and the green pair on the other?</p>
+    <details><summary>Reveal the answer</summary><p>No. Join each pair of matching corners and the two diagonals cross at the centre. If a line separated the pairs, those diagonals would have to lie on opposite sides and could never cross. This is the XOR problem in machine learning: a classifier with a single straight boundary cannot separate these four points.</p></details>
+    <a class="textlink" href="#lab-logic">Compare the four XOR inputs</a>
+  </article>
+  <figure aria-label="XOR input diagram">
+    <svg viewBox="0 0 320 200" width="100%" height="200" role="img" aria-labelledby="xor-plot-title"><title id="xor-plot-title">Inputs 00 and 11 have output 0. Inputs 01 and 10 have output 1.</title>
+      <rect width="320" height="200" rx="12" fill="#172142"/><path d="M104 44H216V156H104Z" fill="none" stroke="#8895bb" stroke-dasharray="5 5"/>
+      <g fill="#c6a8ff"><circle cx="104" cy="156" r="16"/><circle cx="216" cy="44" r="16"/></g><g fill="#99edd4"><circle cx="104" cy="44" r="16"/><circle cx="216" cy="156" r="16"/></g>
+      <g text-anchor="middle" fill="#182142" font-size="15" font-weight="bold"><text x="104" y="161">0</text><text x="216" y="49">0</text><text x="104" y="49">1</text><text x="216" y="161">1</text></g>
+      <g text-anchor="middle" fill="#f4f5ff" font-size="14"><text x="104" y="22">(0, 1)</text><text x="216" y="22">(1, 1)</text><text x="104" y="190">(0, 0)</text><text x="216" y="190">(1, 0)</text></g>
+    </svg>
+  </figure>
 </section>
 <section class="about-lab" id="semester">
 <div class="section-head">
@@ -55,7 +74,7 @@
 </article>
 <article class="station" id="lab-code">
 <div>
-<p class="kicker">Challenge 02 / Hour of Code</p>
+<p class="kicker">Challenge 02 / Hour of AI</p>
 <h3>Write the route</h3><p>Plan four moves to get from the start to the diamond. Read your instructions in order, then run them. A blocked square ends the run.</p></div>
 <div class="console">
 <div class="board">
@@ -63,7 +82,7 @@
 <div><strong>● Start &nbsp; ◇ Goal &nbsp; × Blocked</strong><p>Start at the bottom left.</p></div></div>
 <div class="controls"><button id="up">Add Up</button><button id="right">Add Right</button><button class="light" id="undo">Undo</button><button class="light" id="clear">Clear</button></div><output id="sequence" class="readout" aria-live="polite">No steps yet.</output><button class="small" id="run-code">Run sequence</button>
 <p class="feedback" id="code-feedback" role="status"></p>
-<aside class="unlocked-note" id="note-code" hidden><strong>From Hour of Code</strong><p>The route reads Up, Right, Right, Up. The two middle steps repeat. A loop that moves right twice would express the same route in fewer instructions.</p></aside></div>
+<aside class="unlocked-note" id="note-code" hidden><strong>From Hour of AI</strong><p>The route reads Up, Right, Right, Up. The two middle steps repeat. A loop that moves right twice would express the same route in fewer instructions.</p></aside></div>
 </article>
 <article class="station" id="lab-robot">
 <div>
