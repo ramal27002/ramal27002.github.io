@@ -9,6 +9,9 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css?v=studio2">
   
+<link rel="stylesheet" href="css/games.css">
+<script defer src="js/labs.js?v=xor3"></script>
+<script defer src="js/games.js?v=split"></script>
 <script defer src="js/media.js"></script>
 <script defer src="js/steering.js"></script>
 </head>
@@ -24,27 +27,89 @@
 <p class="kicker">SITE 1101 / Team 56</p>
 <h1>Course <em>projects.</em></h1>
 <p class="lead">Three projects from Principles of Information Systems. Watch our team’s videos, then try the idea behind each one.</p>
+<div id="semester">
+<p>Complete the three project challenges to collect stamps. Your progress is saved in this browser.</p>
+<div class="passport">
+<div><a href="#lab-logic">Circuit</a><a href="#lab-code">Code</a><a href="#lab-robot">Robot</a></div><output id="progress" aria-live="polite">0 of 3 completed</output><button id="restart" class="small" hidden>Reset progress</button></div>
+</div>
 </section>
 <article class="project-row logic" id="logic">
 <figure class="film"><a href="https://youtu.be/U_68tW-uqJk" aria-label="Watch the logic gates team video"><img class="project-image" src="https://i.ytimg.com/vi/U_68tW-uqJk/hqdefault.jpg" data-fallback="assets/circuit.svg" alt="Team 56 video frame showing an OR gate on a breadboard" width="480" height="360"></a><figcaption>Team 56 · Video still</figcaption></figure>
 <div>
 <p class="kicker">Project 01 / Digital logic</p>
 <h2>Logic gates</h2><p>I tested the basic logic gates and built the AND gate on our breadboard. Its rule is simple to check: try all four switch combinations and the LED should light only when both switches are on. The still from our team video shows the OR gate. Try the same four inputs in the lab to see where OR and AND differ.</p>
-<div class="actions"><a class="btn" href="about.html#lab-logic">Switch on a circuit</a><a class="textlink" href="games.html#switchboard">Play XOR Switchboard</a><a class="textlink" href="https://youtu.be/U_68tW-uqJk" target="_blank" rel="noopener">Watch team video</a></div></div>
+<div class="actions"><a class="btn" href="#lab-logic">Switch on a circuit</a><a class="textlink" href="#switchboard">Play XOR Switchboard</a><a class="textlink" href="https://youtu.be/U_68tW-uqJk" target="_blank" rel="noopener">Watch team video</a></div></div>
 </article>
+<article class="station" id="lab-logic">
+<div>
+<p class="kicker">Challenge 01 / Logic gates</p>
+<h3>Light the LED</h3><p>In our lab I tested the basic gates and built the AND gate. Set both switches so that an AND gate lights the LED. Check your circuit to collect the first stamp. Or earn the stamp with XOR by turning on exactly one switch. Turn on both and compare OR with XOR.</p></div>
+<div class="console"><label>Gate <select id="gate"><option>AND</option><option>OR</option><option>XOR</option><option>NOT</option></select></label>
+<div class="controls"><label><input id="a" type="checkbox"> Input A</label><label id="b-label"><input id="b" type="checkbox"> Input B</label></div><output class="readout" id="led" aria-live="polite"></output><button class="small" id="check-gate">Check circuit</button>
+<details><summary>XOR truth table</summary><table><caption>Output is 1 when the inputs differ</caption><thead><tr><th>A</th><th>B</th><th>A XOR B</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></tbody></table></details>
+<p class="feedback" id="logic-feedback" role="status"></p>
+<aside class="unlocked-note" id="note-logic" hidden><strong>From our breadboard</strong><p>One input is enough for OR. Change the selector above and leave only A on to see why our team’s OR gate behaves differently.</p></aside></div>
+</article>
+<section class="notes" aria-labelledby="xor-puzzle">
+  <article><p class="kicker">A maths puzzle with an AI connection</p>
+    <h2 id="xor-puzzle">Can one line sort four dots?</h2>
+    <p>Imagine the four corners of a square. Two opposite corners are purple. The other two are green. Can you draw one straight line that puts the purple pair on one side and the green pair on the other?</p>
+    <details><summary>Reveal the answer</summary><p>No. Join each pair of matching corners and the two diagonals cross at the centre. If a line separated the pairs, those diagonals would have to lie on opposite sides and could never cross. This is the XOR problem in machine learning: a classifier with a single straight boundary cannot separate these four points.</p></details>
+    <a class="textlink" href="#lab-logic">Compare the four XOR inputs</a>
+  </article>
+  <figure aria-label="XOR input diagram">
+    <svg viewBox="0 0 320 200" width="100%" height="200" role="img" aria-labelledby="xor-plot-title"><title id="xor-plot-title">Inputs 00 and 11 have output 0. Inputs 01 and 10 have output 1.</title>
+      <rect width="320" height="200" rx="12" fill="#172142"/><path d="M104 44H216V156H104Z" fill="none" stroke="#8895bb" stroke-dasharray="5 5"/>
+      <g fill="#c6a8ff"><circle cx="104" cy="156" r="16"/><circle cx="216" cy="44" r="16"/></g><g fill="#99edd4"><circle cx="104" cy="44" r="16"/><circle cx="216" cy="156" r="16"/></g>
+      <g text-anchor="middle" fill="#182142" font-size="15" font-weight="bold"><text x="104" y="161">0</text><text x="216" y="49">0</text><text x="104" y="49">1</text><text x="216" y="161">1</text></g>
+      <g text-anchor="middle" fill="#f4f5ff" font-size="14"><text x="104" y="22">(0, 1)</text><text x="216" y="22">(1, 1)</text><text x="104" y="190">(0, 0)</text><text x="216" y="190">(1, 0)</text></g>
+    </svg>
+  </figure>
+</section>
+<section class="game" id="switchboard" aria-labelledby="switchboard-name">
+  <div class="game-intro"><p class="kicker">Digital logic</p><h2 id="switchboard-name">XOR Switchboard</h2><p>Match four lamps to the target. Each pulse flips the marked lamps. When two pulses touch the same lamp, the second flip cancels the first.</p></div>
+  <div class="game-board"><div class="score"><span data-round></span><span data-moves></span></div>
+    <div class="lamps"><span>Target</span><output data-target></output><span>Your lamps</span><output data-current></output></div>
+    <div class="keys" aria-label="Game moves"><button data-play="0">Pulse A <small>1 · 2</small></button><button data-play="1">Pulse B <small>2 · 3</small></button><button data-play="2">Pulse C <small>3 · 4</small></button></div>
+    <p class="outcome" data-message role="status"></p>
+    <div class="game-actions"><button type="button" data-undo>Undo move</button><button type="button" data-reset>Restart level</button><button type="button" data-next hidden>Next level</button></div>
+  </div></section>
 <article class="project-row code" id="code"><img class="project-image" src="assets/code.svg" alt="Illustration of a sequence of commands and a grid route" width="520" height="270">
 <div>
 <p class="kicker">Project 02 / Community coding</p>
 <h2>Hour of AI</h2><p>My part in our Hour of AI workshop started before we entered the classroom. I contacted the school and prepared the participation certificates. During the session, I also helped explain the activity to the students. The sequence puzzle below lets you try one of the ideas behind introductory coding: the same steps can lead somewhere different if you change their order.</p>
-<div class="actions"><a class="btn" href="about.html#lab-code">Build a sequence</a><a class="textlink" href="https://youtu.be/Y5NKgzTMpY4" target="_blank" rel="noopener">Watch team video</a></div></div>
+<div class="actions"><a class="btn" href="#lab-code">Build a sequence</a><a class="textlink" href="https://youtu.be/Y5NKgzTMpY4" target="_blank" rel="noopener">Watch team video</a></div></div>
 </article>
+<article class="station" id="lab-code">
+<div>
+<p class="kicker">Challenge 02 / Hour of AI</p>
+<h3>Write the route</h3><p>Plan four moves to get from the start to the diamond. Read your instructions in order, then run them. A blocked square ends the run.</p></div>
+<div class="console">
+<div class="board">
+<div class="grid" id="grid" role="img" aria-label="Three by three grid. Start bottom left, goal top right. Top centre and bottom centre are blocked."></div>
+<div><strong>● Start &nbsp; ◇ Goal &nbsp; × Blocked</strong><p>Start at the bottom left.</p></div></div>
+<div class="controls"><button id="up">Add Up</button><button id="right">Add Right</button><button class="light" id="undo">Undo</button><button class="light" id="clear">Clear</button></div><output id="sequence" class="readout" aria-live="polite">No steps yet.</output><button class="small" id="run-code">Run sequence</button>
+<p class="feedback" id="code-feedback" role="status"></p>
+<aside class="unlocked-note" id="note-code" hidden><strong>From Hour of AI</strong><p>The route reads Up, Right, Right, Up. The two middle steps repeat. A loop that moves right twice would express the same route in fewer instructions.</p></aside></div>
+</article>
+
 <article class="project-row robot" id="robot">
 <figure class="film"><a href="https://youtu.be/_9d8rmGe7Co" aria-label="Watch the EV3 robotics team video"><img class="project-image" src="https://i.ytimg.com/vi/_9d8rmGe7Co/hqdefault.jpg" data-fallback="assets/robot.svg" alt="Team 56’s EV3 at a taped corner on the lab floor" width="480" height="360"></a><figcaption>Team 56 · Video still</figcaption></figure>
 <div>
 <p class="kicker">Project 03 / Robotics</p>
 <h2>EV3 robotics</h2><p>I took an active part in our LEGO Mindstorms EV3 project. I wrote some of the robot’s code and tested it on the robot with my team. One detail you can see in our video is the turn at the corner of the tape. In the steering experiment below, try slowing just one wheel and see what happens to the path.</p>
-<div class="actions"><a class="btn" href="about.html#lab-robot">Calibrate the sensor</a><a class="textlink" href="https://youtu.be/_9d8rmGe7Co" target="_blank" rel="noopener">Watch team video</a></div></div>
+<div class="actions"><a class="btn" href="#lab-robot">Calibrate the sensor</a><a class="textlink" href="https://youtu.be/_9d8rmGe7Co" target="_blank" rel="noopener">Watch team video</a></div></div>
 </article>
+<article class="station" id="lab-robot">
+<div>
+<p class="kicker">Challenge 03 / EV3 robotics</p>
+<h3>Find the line</h3><p>Choose a threshold for the light sensor. A reading below it counts as tape. Classify all six samples correctly to earn the robotics stamp.</p></div>
+<div class="console"><svg class="track" viewBox="0 0 320 92" role="img" aria-label="A sensor test route with six checkpoints"><path id="route" d="M16 68 C46 68 56 21 95 21 S146 71 184 67 S244 15 300 28" fill="none" stroke="#54675c" stroke-width="5"/><circle id="bot" cx="16" cy="68" r="9" fill="#a34529" stroke="white" stroke-width="3"/></svg><p>Dark tape readings: <strong>18–29</strong><br>Light floor readings: <strong>63–78</strong></p><label for="cutoff">Threshold <output id="value">15</output></label><input id="cutoff" type="range" min="0" max="100" value="15" style="width:100%">
+<div class="controls"><button id="run-robot">Test six readings</button></div>
+<p class="feedback" id="robot-feedback" role="status"></p>
+<aside class="unlocked-note" id="note-robot" hidden><strong>From the EV3</strong><p>In our setup the colour sensor was on port 3. A useful threshold depends on the tape and floor in front of that particular sensor. A different room can mean measuring both again.</p></aside></div>
+</article>
+
 <section class="studio drive" id="turn-lab" aria-labelledby="drive-title">
   <div class="studio-copy">
     <p class="kicker">EV3 · Steering experiment</p>
