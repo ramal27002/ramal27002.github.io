@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css?v=studio2">
   <script defer src="js/labs.js?v=xor3"></script>
+  <script defer src="js/sketchbook.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,9 +34,11 @@
 <p class="kicker">From the robotics lab</p>
 <h2>A corner on black tape</h2><p>I wrote and tested some of the code for our team’s robot. Motors B and C drove the wheels. The gyro used port 2 and the colour sensor used port 3. One detail I kept coming back to was the turn. A program can say “turn left”, but if the robot turns too far, its sensor has to find the line all over again.</p><p>That’s why I wanted to try smaller corrections and start the run with the centre button. On paper, the square has four perfect corners. On the floor, every one of them is a test.</p><a class="textlink" href="projects.html#robot">See our robot on the track</a>
 </article>
-  <article>
-<p class="kicker">Beyond the lab</p>
-<h2>A different kind of problem</h2><p>In a group presentation on inequality and human security, my part was to play a businessman and introduce the discussion after the roleplay. Looking at the same situation from a worker’s, a patient’s and a business owner’s perspectives gave us very different stories to tell.</p><p>I included that experience here because it shows another side of my university work. Explaining an idea to people is its own challenge, even when every detail makes sense in your notes.</p>
+  <article id="school-workshop">
+<p class="kicker">Hour of AI</p>
+<h2>Taking the workshop to school</h2>
+<p>My part started before we met the pupils. I contacted the school for Team 56 and prepared the participation certificates. During the workshop, I helped explain the activities to the pupils.</p>
+<a class="textlink" href="projects.html#code">Watch our school workshop</a>
 </article>
 </section>
 <section class="notes" aria-labelledby="xor-puzzle">
@@ -65,7 +68,7 @@
 <article class="station" id="lab-logic">
 <div>
 <p class="kicker">Challenge 01 / Logic gates</p>
-<h3>Light the LED</h3><p>Set both switches so that an AND gate lights the LED. Check your circuit to collect the first stamp. Or earn the stamp with XOR by turning on exactly one switch. Turn on both and compare OR with XOR.</p></div>
+<h3>Light the LED</h3><p>In our lab I tested the basic gates and built the AND gate. Set both switches so that an AND gate lights the LED. Check your circuit to collect the first stamp. Or earn the stamp with XOR by turning on exactly one switch. Turn on both and compare OR with XOR.</p></div>
 <div class="console"><label>Gate <select id="gate"><option>AND</option><option>OR</option><option>XOR</option><option>NOT</option></select></label>
 <div class="controls"><label><input id="a" type="checkbox"> Input A</label><label id="b-label"><input id="b" type="checkbox"> Input B</label></div><output class="readout" id="led" aria-live="polite"></output><button class="small" id="check-gate">Check circuit</button>
 <details><summary>XOR truth table</summary><table><caption>Output is 1 when the inputs differ</caption><thead><tr><th>A</th><th>B</th><th>A XOR B</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></tbody></table></details>
@@ -93,6 +96,18 @@
 <p class="feedback" id="robot-feedback" role="status"></p>
 <aside class="unlocked-note" id="note-robot" hidden><strong>From the EV3</strong><p>In our setup the colour sensor was on port 3. A useful threshold depends on the tape and floor in front of that particular sensor. A different room can mean measuring both again.</p></aside></div>
 </article>
+</section>
+<section id="math-studio" class="studio" aria-labelledby="studio-title">
+  <div class="studio-copy">
+    <p class="kicker">Math sketchbook</p>
+    <h2 id="studio-title">Draw a multiplication table.</h2>
+    <p>Arrange 60 dots around a circle. Multiply each dot’s number, wrap the answer around the circle, and connect the two. One rule draws the entire picture.</p>
+    <label for="multiplier">Multiplier <output id="factor" for="multiplier">2</output></label>
+    <input id="multiplier" type="range" min="2" max="31" value="2">
+    <div class="presets" aria-label="Multiplier presets"><button type="button" data-factor="2">×2</button><button type="button" data-factor="3">×3</button><button type="button" data-factor="12">×12</button><button type="button" data-factor="31">×31</button></div>
+    <p class="math-note" id="example" aria-live="polite"></p>
+  </div>
+  <figure class="plot"><svg id="chords" viewBox="-166 -166 332 332" role="img" aria-labelledby="plot-name"><title id="plot-name">Modular multiplication on a circle of 60 points</title><circle r="139" fill="none" stroke="#7383bb"/><g id="threads"></g><g id="dots"></g></svg><figcaption>60 points <span>modulo 60</span></figcaption></figure>
 </section>
 </main>
 <footer class="wrap">
