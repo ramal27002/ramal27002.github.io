@@ -10,7 +10,15 @@
   <link rel="stylesheet" href="css/site.css?v=studio2">
   
 <link rel="stylesheet" href="css/games.css">
-<script defer src="js/games.js"></script>
+<script defer src="js/games.js?v=split"></script>
+<script>
+    function followMovedChallenge() {
+      const hash = window.location.hash;
+      if (["#switchboard"].includes(hash)) window.location.replace("projects.html" + hash);
+    }
+    followMovedChallenge();
+    window.addEventListener("hashchange", followMovedChallenge);
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,14 +27,7 @@
 <a aria-current="page" href="games.html">Games</a>
 </nav>
 </header>
-<main class="wrap" id="main"><header class="page-heading"><p class="kicker">Ramal’s puzzle lab</p><h1>Play the <em>pattern.</em></h1><p class="lead">Two games from my mathematics and circuits notebook. Every level has a solution within its move limit.</p><div class="actions"><a class="btn" href="#switchboard">XOR Switchboard</a><a class="textlink" href="#orbit">Orbit Relay</a></div></header><section class="game" id="switchboard" aria-labelledby="switchboard-name">
-  <div class="game-intro"><p class="kicker">Digital logic</p><h2 id="switchboard-name">XOR Switchboard</h2><p>Match four lamps to the target. Each pulse flips the marked lamps. When two pulses touch the same lamp, the second flip cancels the first.</p></div>
-  <div class="game-board"><div class="score"><span data-round></span><span data-moves></span></div>
-    <div class="lamps"><span>Target</span><output data-target></output><span>Your lamps</span><output data-current></output></div>
-    <div class="keys" aria-label="Game moves"><button data-play="0">Pulse A <small>1 · 2</small></button><button data-play="1">Pulse B <small>2 · 3</small></button><button data-play="2">Pulse C <small>3 · 4</small></button></div>
-    <p class="outcome" data-message role="status"></p>
-    <div class="game-actions"><button type="button" data-undo>Undo move</button><button type="button" data-reset>Restart level</button><button type="button" data-next hidden>Next level</button></div>
-  </div></section><section class="game" id="orbit" aria-labelledby="orbit-name">
+<main class="wrap" id="main"><header class="page-heading"><p class="kicker">Ramal’s puzzle lab</p><h1>Play the <em>pattern.</em></h1><p class="lead">Play Orbit Relay here, or try XOR Switchboard in my logic gates project.</p><div class="actions"><a class="btn" href="#orbit">Play Orbit Relay</a><a class="textlink" href="projects.html#switchboard">Play XOR Switchboard</a></div></header><section class="game" id="orbit" aria-labelledby="orbit-name">
   <div class="game-intro"><p class="kicker">Modular arithmetic</p><h2 id="orbit-name">Orbit Relay</h2><p>Land on the target using +5 and ×2. The dial wraps at 12, so 14 lands on 2. You have a limited number of moves each round.</p></div>
   <div class="game-board"><div class="score"><span data-round></span><span data-moves></span></div>
     <div class="dial-layout"><svg id="dial" viewBox="0 0 200 200" role="img" aria-label="Twelve-position number dial"><circle cx="100" cy="100" r="78" fill="none" stroke="#526185"/></svg><div><p>Goal <strong data-target></strong></p><p>Position <strong data-current></strong></p><p class="trail" data-trail></p></div></div>
